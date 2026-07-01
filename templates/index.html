@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LEGO Data Analysis</title>
+</head>
+
+<body>
+
+    <h1>LEGO Data Analysis using Pandas & Matplotlib</h1>
+
+    <hr>
+
+    <h2>Introduction</h2>
+
+    <p>
+        This project analyzes LEGO datasets obtained from Rebrickable using Python,
+        Pandas and Matplotlib. The datasets contain information about LEGO colours,
+        themes and sets released over time. The objective is to perform data analysis
+        and visualize trends using various charts.
+    </p>
+
+    <hr>
+
+    <h2>Dataset Summary</h2>
+
+    <ul>
+        <li><strong>Total LEGO Sets:</strong> {{ total_sets }}</li>
+        <li><strong>Total LEGO Themes:</strong> {{ total_themes }}</li>
+        <li><strong>Total LEGO Colours:</strong> {{ total_colours }}</li>
+        <li><strong>Average Parts per Set:</strong> {{ average_parts }}</li>
+    </ul>
+
+    <h3>Largest LEGO Set</h3>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Set Name</th>
+            <th>Year</th>
+            <th>Parts</th>
+        </tr>
+
+        <tr>
+            <td>{{ largest_set["name"] }}</td>
+            <td>{{ largest_set["year"] }}</td>
+            <td>{{ largest_set["num_parts"] }}</td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <h2>Analysis 1 - LEGO Colours</h2>
+
+    <p>
+        LEGO produces <strong>{{ total_colours }}</strong> unique colours.
+    </p>
+
+    <p>
+        Transparent Colours : {{ transparent }}
+        <br>
+        Opaque Colours : {{ opaque }}
+    </p>
+
+    <img src="{{ url_for('static', filename='colours_bar.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        Most LEGO colours are opaque, while transparent colours make up only a
+        small proportion of the available colour palette.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 2 - First LEGO Sets (1949)</h2>
+
+    <table border="1" cellpadding="5">
+
+        <tr>
+            <th>Set Number</th>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Parts</th>
+        </tr>
+
+        {% for row in first_year_sets %}
+
+        <tr>
+            <td>{{ row.set_num }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.year }}</td>
+            <td>{{ row.num_parts }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <hr>
+
+    <h2>Analysis 3 - Top 5 Largest LEGO Sets</h2>
+
+    <table border="1" cellpadding="5">
+
+        <tr>
+            <th>Set Number</th>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Parts</th>
+        </tr>
+
+        {% for row in top5_largest %}
+
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <hr>
+
+    <h2>Analysis 4 - Number of LEGO Sets Released per Year</h2>
+
+    <img src="{{ url_for('static', filename='sets_per_year.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        The number of LEGO sets released has steadily increased over the years,
+        particularly after the 1980s.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 5 - Number of LEGO Themes Released per Year</h2>
+
+    <img src="{{ url_for('static', filename='themes_per_year.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        LEGO introduced more themes over time, expanding its product range and
+        variety.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 6 - LEGO Sets vs Themes</h2>
+
+    <img src="{{ url_for('static', filename='sets_vs_themes.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        The growth in the number of LEGO sets closely follows the increase in
+        the number of themes, indicating continuous company expansion.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 7 - Average Number of Parts per Set</h2>
+
+    <img src="{{ url_for('static', filename='scatter_parts.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        Modern LEGO sets generally contain more pieces than older sets, showing
+        an increase in complexity over time.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 8 - Top LEGO Themes</h2>
+
+    <img src="{{ url_for('static', filename='top_themes.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        A small number of LEGO themes account for a large proportion of all
+        released sets.
+    </p>
+
+    <hr>
+
+    <h2>Analysis 9 - Correlation Heatmap</h2>
+
+    <img src="{{ url_for('static', filename='heatmap.png') }}">
+
+    <p>
+        <strong>Observation:</strong>
+        The heatmap illustrates the correlation between year, theme ID and
+        number of parts. It suggests that newer LEGO sets tend to contain more
+        pieces, while theme ID has little correlation with the other variables.
+    </p>
+
+    <hr>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        This project used Pandas to clean and analyze LEGO datasets and
+        Matplotlib to visualize trends through bar charts, line graphs, scatter
+        plots and a heatmap. The analysis shows that LEGO has expanded
+        considerably over time by releasing more sets, introducing more themes
+        and producing increasingly complex models.
+    </p>
+
+</body>
+
+</html>
